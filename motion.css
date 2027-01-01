@@ -1,0 +1,169 @@
+/* Keep the content at its final width while the intro locks scrolling. */
+html{overflow-x:clip;scrollbar-gutter:stable}
+html.watching{overflow:hidden}
+html.watching :is(.moveMark,nav button,.choices button,.games button,.btn){transition:none}
+#opening{position:fixed;inset:0;z-index:200;contain:strict;overflow:hidden;color:var(--yellow);cursor:pointer;outline:none;user-select:none;touch-action:manipulation;--wipe-delay:1.46s;--wipe-half:.34s}
+#opening>*{pointer-events:none}
+#opening.priming *,#opening.priming ::before{animation-play-state:paused}
+/* The scene disappears once, when the diagonal band covers the entire viewport. */
+.introBackdrop{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;animation:sceneEnd calc(var(--wipe-delay) + var(--wipe-half)) steps(1,end) forwards;background:radial-gradient(ellipse at 50% 48%,#181816 5%,transparent 56%),repeating-linear-gradient(117deg,transparent 0 58px,#fff1 59px,transparent 60px 225px),linear-gradient(117deg,#1d1d15 0,#101013 22%,#070709 48%,#0c0d10 82%,#212015)}
+.introBackdrop:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffee3b56 .9px,transparent 1.15px);background-size:7px 7px;mask-image:linear-gradient(120deg,black,transparent 28%,transparent 74%,black)}
+.introOrbit{position:absolute;width:min(118vw,108vh);aspect-ratio:1;opacity:.61;animation:orbit 2.15s cubic-bezier(.22,.68,.24,1) both}
+.introOrbit svg{width:100%;height:100%}
+.introSpeed{position:absolute;inset:0 -65vw;transform:skewX(-26deg)}
+.introSpeed i{display:block;position:absolute;top:0;height:100%;width:2.2vw;background:currentColor;box-shadow:1.6vw 0 #0a0b0e,1.79vw 0 currentColor,2.6vw 0 #0a0b0e,2.77vw 0 currentColor;animation:slashIn 1.55s cubic-bezier(.12,.78,.17,1) both}
+.introSpeed i:first-child{left:29%;width:7vw}
+.introSpeed i:nth-child(2){left:33%;background:repeating-linear-gradient(90deg,#ffed38 0 2px,transparent 2px 8px);box-shadow:none;animation-delay:.08s}
+.introSpeed i:nth-child(3){right:29%;animation-direction:normal;--from:75vw;animation-delay:.03s}
+.introSpeed i:nth-child(4){right:32%;width:.22vw;--from:70vw;animation-delay:.14s}
+.introCenter{width:min(62vw,760px);isolation:isolate;text-align:center;position:relative;animation:land 1.95s cubic-bezier(.16,.75,.3,1) both}
+/* Move the crop and logo in opposite directions. Only the narrow shine moves inside its static mask. */
+.brandCut{overflow:hidden;--reveal:.61s .14s cubic-bezier(.1,.79,.28,1) both;animation:brandReveal var(--reveal)}
+.brandFace{position:relative;animation:brandSlide var(--reveal)}
+.brandCut img{width:100%;display:block}
+.brandShine{position:absolute;inset:0;overflow:hidden;mask:url('/img/logo.svg') center/contain no-repeat}
+.brandShine::before{content:"";position:absolute;inset:0 auto 0 0;width:42%;background:linear-gradient(109deg,transparent 10%,#fff 50%,transparent 90%);animation:gleam .75s .57s both}
+.brandLine{font:800 clamp(11px,1.44vw,20px)/1.3 var(--text-font);color:#fff;letter-spacing:.3em;margin:4% 0 0 .3em;animation:captionReveal .52s .43s both}
+.brandDates{margin:4% auto 0;display:flex;align-items:center;justify-content:center;gap:.7em;font-weight:650;font-size:clamp(11px,1.05vw,15px);letter-spacing:.17em;animation:captionReveal .47s .58s both}
+.brandDates i{width:1.2em;height:1px;background:currentColor;transform-origin:left center;animation:dateStroke .32s .7s cubic-bezier(.22,.72,.18,1) both}
+.exitBand{position:absolute;inset:0 -25vh;background:linear-gradient(90deg,#111216 0 2%,#ffee3b 2% 2.3%,#111216 2.3% 3%,#ffee3b 3%);animation:gpcExit calc(2 * var(--wipe-half)) var(--wipe-delay) cubic-bezier(.64,0,.36,1) both}
+@keyframes orbit{from{opacity:.28;transform:scale(.54) rotate(-114deg)}45%{opacity:.54}to{transform:scale(1.03) rotate(34deg)}}
+@keyframes slashIn{from{transform:translateX(var(--from,-75vw))}70%{transform:translateX(0)}to{transform:translateX(0)}}
+@keyframes land{0%{transform:scale(.74)}38%{transform:scale(.972)}82%{opacity:1;transform:scale(1.035)}to{opacity:0;transform:scale(1.08)}}
+@keyframes brandReveal{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes brandSlide{from{transform:translate3d(88%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes gleam{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(240%,0,0)}}
+@keyframes captionReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dateStroke{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sceneEnd{from{opacity:1}to{opacity:0}}
+@keyframes gpcExit{from{transform:translate3d(-101%,0,0) skewX(-20deg)}to{transform:translate3d(101%,0,0) skewX(-20deg)}}
+@media(max-aspect-ratio:1/1){
+ .introCenter{width:80vw}
+ .introSpeed i:first-child{left:23%}.introSpeed i:nth-child(2){left:25%}
+ .introSpeed i:nth-child(3){right:22%}.introSpeed i:nth-child(4){right:25%}
+ .introOrbit{width:118vw}
+ .brandLine{letter-spacing:.22em;margin:6% 0 0 .22em;font-size:clamp(10px,2.6vw,15px)}
+ .brandDates{margin-top:6%;font-size:11px}
+}
+@media(max-height:470px){.introCenter{width:min(62vw,106vh)}.brandDates{margin-top:10px}}
+/* The vertical bolt and its echo share a clock, independent of the bottom rail. */
+.posterBolt{--bolt-period:8s}
+.posterField{animation:fieldDrift 9s ease-in-out -4.4s infinite alternate}
+.boltCharge,.traceLight{animation:boltRun var(--bolt-period) cubic-bezier(.38,.12,.62,.88) infinite}
+.traceLight{animation-name:echoRun;animation-delay:calc(var(--bolt-period) * -.44)}
+.boltFlash{animation:boltFlash var(--bolt-period) ease-in-out infinite}
+.lowerFlash{animation-delay:calc(var(--bolt-period) * -.49)}
+.boltShard{animation:shardDrift 3.8s ease-in-out -1.1s infinite alternate}
+.lowerShard{animation-delay:-4s}
+.spectrumRail::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent 32%,#ffffff70 46%,#fff 51%,#fff 52%,transparent 56%);
+ animation:railLight 5.2s linear -2s infinite
+}
+@keyframes fieldDrift{from{translate:-3% 2%}to{translate:3% -2%}}
+/* Ease at each bend of the two 100-unit SVG paths. Keep moving through the loop seam. */
+@keyframes boltRun{
+ 0%{stroke-dashoffset:9;animation-timing-function:cubic-bezier(.32,.4,.62,.88)}
+ 17.6%{stroke-dashoffset:-8.6}
+ 37.4%{stroke-dashoffset:-28.4}
+ 66.3%{stroke-dashoffset:-57.3}
+ 80.5%{stroke-dashoffset:-71.5;animation-timing-function:cubic-bezier(.38,.12,.68,.6)}
+ 100%{stroke-dashoffset:-91}
+}
+@keyframes echoRun{
+ 0%{stroke-dashoffset:9;animation-timing-function:cubic-bezier(.32,.4,.62,.88)}
+ 24.4%{stroke-dashoffset:-15.4}
+ 45.8%{stroke-dashoffset:-36.8}
+ 74%{stroke-dashoffset:-65}
+ 88.4%{stroke-dashoffset:-79.4;animation-timing-function:cubic-bezier(.38,.12,.68,.6)}
+ 100%{stroke-dashoffset:-91}
+}
+@keyframes boltFlash{
+ 0%,10%,25%,100%{opacity:0;transform:scale(.25)}
+ 17.6%{opacity:.94;transform:scale(.82)}
+}
+@keyframes shardDrift{from{translate:6px -10px;opacity:.62}to{translate:-10px 17px;opacity:1}}
+@keyframes railLight{from{transform:translateX(-56%)}to{transform:translateX(68%)}}
+/* Let one highlight travel between targets, including a second row on phones. */
+.tracked{position:relative;isolation:isolate}
+.tracked button{-webkit-tap-highlight-color:transparent}
+.moveMark{position:absolute;left:0;top:0;pointer-events:none;z-index:1;box-sizing:border-box;transition:transform .32s cubic-bezier(.22,.72,.18,1),width .32s ease,height .32s ease}
+nav.tracked button[aria-current]::after,.games.tracked [aria-pressed=true]::after{display:none}
+:is(nav,.games)>.moveMark{background:var(--yellow);border-radius:2px}
+.choices.tracked button[aria-pressed=true]{border-color:#373942;background:#1a1b20}
+.choices>.moveMark{background:#ffee3b12;border:1px solid var(--yellow);border-radius:8px}
+/* Only the selected level animates. Changing the radio cancels the previous reveal. */
+.finalPools label{transition:background-color .16s,border-color .16s,color .16s}
+.finalPools input:checked+label+ol .finalTrack{--reveal-delay:calc(var(--track-index,0) * 12ms)}
+.finalPools input:checked+label+ol .trackJacket::after{
+ content:"";position:absolute;inset:0 auto 0 0;width:250%;pointer-events:none;opacity:0;
+ background:linear-gradient(112deg,transparent 37%,#ffef3b22 44%,#fffacb9c 49%,#ffee3b69 50%,#12131b69 55%);
+ animation:poolSweep .32s cubic-bezier(.2,.65,.32,1) var(--reveal-delay) backwards
+}
+.finalPools input:checked+label+ol .trackInfo{
+ animation:poolText .24s ease-out var(--reveal-delay) backwards
+}
+@keyframes poolSweep{
+ from{opacity:1;transform:translateX(-62%)}
+ to{opacity:1;transform:translateX(0)}
+}
+@keyframes poolText{from{opacity:.24}to{opacity:1}}
+/* Clip the moving panel at its parent so mobile browsers don't widen the
+   viewport and clamp the restored scroll position during the slide. */
+main{overflow-x:clip}
+#pageContent{display:flow-root;overflow-x:clip}
+/* A link destination is painted above its contents without changing its box. */
+.destinationCue{position:relative;--cue-gutter:clamp(10px,3.2vw,18px)}
+/* Guide headings use both pseudo-elements as flexible dividers. */
+.guideTitle.destinationCue{animation:gpcHeadingCue 1.15s ease-out both}
+@keyframes gpcHeadingCue{
+ 18%,42%{color:var(--cue-color,var(--yellow));text-shadow:0 0 14px var(--cue-glow,#ffee3b40)}
+}
+.destinationCue:where(:not(.guideTitle))::after{
+ content:"";position:absolute;pointer-events:none;z-index:2;inset:-8px calc(-1 * var(--cue-gutter));border-radius:4px 9px 9px 4px;
+ background:linear-gradient(90deg,#ffee3b1f,transparent);box-shadow:inset 2px 0 var(--yellow);
+ transform-origin:left;animation:gpcDestination 1.15s ease-out both;
+}
+.feePerks .destinationCue,.pathHead.destinationCue{--cue-gutter:clamp(10px,3vw,14px)}
+.guidePhase>div.destinationCue{--cue-gutter:10px}
+@media(max-width:700px){
+ .guidePhase>div.destinationCue::after{inset:-4px -6px -4px 0}
+}
+:is(.feeFlow,#course).destinationCue::after,.feeMatrix.destinationCue::after{
+ --cue-start:.98;inset:-4px;border-radius:11px;box-shadow:0 0 0 1.5px #ffee3bd9,0 0 12px #ffee3b1a;
+ background:#ffee3b0a;
+}
+.feeMatrix.destinationCue::after{inset:2px}
+.feeFlow.destinationCue::after{inset:-6px;border-radius:15px}
+.feePoint.destinationCue::after{
+ --cue-start:.96;inset:-7px 1px;box-shadow:0 0 0 1.5px #ffee3bc9;background:#ffee3b0c;border-radius:9px
+}
+.feeNotes .destinationCue::after{inset-block:1px}
+.ratingTable td.destinationCue::after{--cue-start:1;inset:0;border-radius:0;background:#fff04d26;box-shadow:none}
+.ratingTable td.rank.destinationCue::after{box-shadow:inset 3px 0 var(--yellow)}
+.weekGrid .calendarPeriod.destinationCue::after{
+ --cue-start:1;inset:-3px;border:1.5px solid var(--yellow);box-shadow:none;background:#ffee3b12;border-radius:8px;
+}
+.weekGrid .payment.destinationCue:has(+.extraPayment.destinationCue)::after{border-right:0;border-radius:8px 0 0 8px}
+.weekGrid .payment.destinationCue+.extraPayment.destinationCue::after{border-left:0;border-radius:0 8px 8px 0}
+#title.destinationCue::after{inset:auto 0 -3px;height:2px;background:var(--yellow);box-shadow:none}
+@keyframes gpcDestination{
+ 0%{opacity:0;transform:scaleX(var(--cue-start,.24))}
+ 18%,42%{opacity:1;transform:scaleX(1)}
+ 100%{opacity:0;transform:scaleX(1)}
+}
+@keyframes slideDialog{from{transform:translateX(min(24vw,120px));opacity:0}to{transform:none;opacity:1}}
+@keyframes dimDialog{from{background-color:transparent}}
+dialog[open]{animation:slideDialog .28s cubic-bezier(.22,.68,.25,1);overflow-x:hidden}
+dialog[open]::backdrop{animation:dimDialog .22s ease-out;transition:background-color .18s}
+dialog.leaving{pointer-events:none}
+dialog.leaving::backdrop{animation:none;background-color:transparent}
+#backTop{position:fixed;right:max(15px,calc((100vw - 1290px)/2));bottom:24px;z-index:3;background:#23242bf5;box-shadow:0 5px 15px #0005;border:1px solid #494b52;color:var(--yellow);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+#backTop{transition:opacity .2s ease,translate .22s ease,display .22s allow-discrete}
+#backTop[hidden]{opacity:0;translate:0 8px;pointer-events:none}
+@starting-style{#backTop{opacity:0;translate:0 8px}}
+nav button,.choices button,.games button{transition:color .2s ease}
+@media(max-width:700px){
+ dialog::backdrop{backdrop-filter:none}
+ #backTop{width:36px;height:36px;bottom:14px;right:9px}
+}

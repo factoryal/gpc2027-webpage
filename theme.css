@@ -1,0 +1,279 @@
+/* The icon indicates the active theme. Each press advances one step. */
+.themeSwitch{
+  position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;
+  border:1px solid #373a44;border-radius:9px;background:#1b1d24;color:#ffeb67;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+.themeSwitch .icon{width:21px;height:21px;pointer-events:none}
+#themeCycle .icon{display:none}
+:root[data-theme=dark] #themeCycle .moon,
+:root[data-theme=charcoal] #themeCycle .half,
+:root[data-theme=light] #themeCycle .sun{display:block}
+.themeSwitch:focus-visible,#readerTheme input:focus-visible + label{outline:2px solid currentColor;outline-offset:3px}
+.themeSwitch:hover{border-color:currentColor}
+.themeSwitch .icon{animation:themeReveal .25s ease-out}
+@keyframes themeReveal{from{opacity:.2;transform:scale(.8) rotate(-35deg)}}
+@media(min-width:1061px) and (max-width:1260px){
+  .top .identity img{width:clamp(135px,22vw - 98px,178px)}
+  .top nav button{font-size:15px}
+}
+@media(max-width:1060px){
+  .themeSwitch{width:36px;height:36px}
+}
+@media(min-width:881px) and (max-width:1060px){
+  .top .identity img{width:178px}
+}
+@media(max-width:700px){
+  
+  .themeSwitch{width:34px;height:34px;border-radius:8px}
+  .themeSwitch .icon{width:19px;height:19px}
+}
+@media(max-width:365px){
+  .top .identity img{width:clamp(73px,24vw,88px)}
+
+}
+
+/* Charcoal keeps the event yellow and league colours on layered graphite surfaces. */
+:root[data-theme=charcoal],:root:has(#readerTheme input[value=charcoal]:checked){
+  --bg:#282a2e;--panel:#32353a;--line:#505359;--section-line:#737883;--mute:#c3c6cc;
+  --tint-weight:56%;--tint-fill:18%;
+  --raised:#3d4046;--inset:#2d3035;--edge:#575b63;--copy:#d4d6dc;
+  --lift:0 3px 12px #12141821;
+  & header,& .dialogTop{background:var(--bg);border-color:var(--line)}
+  & .guideIndex{background:var(--panel);border-color:var(--line)}
+  & :is(.themeSwitch,.secondary,#backTop){background:var(--raised);border-color:var(--edge)}
+  & .poster{--paper:var(--bg)}
+  & :is(#state,.entryCountdown,#notice){background:#444130;border-color:#736a3a}
+  & :is(#entryDock,#phoneCopy #copy-forms){background:#32353afa;box-shadow:0 4px 18px #15171b42,0 0 0 1px var(--edge)}
+  & .entryButtons .btn.entryClosed{background:var(--raised);border-color:var(--edge)}
+  & :is(nav button,.games button[aria-pressed=false],#refresh,.fine,.empty,#search::placeholder){color:var(--mute)}
+  & nav button:is([aria-current],:hover){color:var(--yellow)}
+  & #info :is(p,dd),& :is(.pathHead,.slotKey,.routeTimeline .pathHead,.feeGroup small,.feeGroup em,.feePoint small){color:var(--copy)}
+  & :is(.scheduleBody,.phaseSchedule,.feeBill,.feeMatrix,.venueLadder,.roundCard,.coursePanel,
+        .dates>div,.songCriteria>div,.roster,#board:not(.byLeague),.routeTimeline>li,dialog){
+    border-color:var(--line);box-shadow:var(--lift)
+  }
+  & .phaseTrack{background:linear-gradient(110deg,#474537,var(--raised) 39%);border-color:var(--edge)}
+  & .phaseTrack li+li:before{background:var(--bg)}
+  & :is(.weekGrid,.lineHeader,.dayLine){background:var(--inset)}
+  & .ch{--tone:#ff979b}
+  & :is(.weekGrid .outside:not([aria-current=date]),.dayGap){color:#b5b9c1}
+  & .qualifiers span:first-of-type{color:var(--mute)}
+  & :is(.closingTime,.seedRank,.seedStep,.destinations>div,.feeColumns,.venueLadder>div,.roundLabels,
+        .courseLinks>div,.feeFlow:is(:hover,:focus-visible),.trackTags span,thead){
+    background:var(--raised);border-color:var(--edge);color:var(--copy)
+  }
+  & :is(.seedRank,.seedStep,.destinations>div,.courseLinks>div){color:inherit}
+  & :is(.weekGrid>div+div,.venueLadder li+li,.feeMatrix .feeFlow,.courseLinks :is(button,a),
+        .feeSummary .feePerks,.feeSummary .feeCollection,.feeSummary .feeStart,.feeSummary .feeTransfer,.feeParts,.feePerks li+li,.routeTimeline .phaseJump,
+        .seedStep>div+div,.qualStep>div:last-child,.guidePhase,.phasePeriod span::after,.facts,.roundRow){border-color:var(--line)}
+  & .slotStrip i.openSlot,& .slotKey span+span:before{background:var(--inset)}
+  & :is(.choices button,.readJumps a,#searchBox){background:var(--panel);border-color:var(--edge);color:var(--copy)}
+  & .choices button[aria-pressed=true]{background:#444130;color:var(--yellow);border-color:var(--yellow)}
+  & :is(#board .unassigned td,.reserveList,.readScores td>div){background:var(--inset);color:var(--mute)}
+  & :is(#board th .subValue,.reserveList small,#board tbody .callName,.secondName,.finalTable .noScore,.rosterHeading span,.footMeta){color:var(--mute)}
+  & #board thead{box-shadow:0 1px var(--edge)}
+  & #board .reserved td,& tr.cut td{background:#403f35;border-color:#625f47}
+  & #board .promotionSeat{background:#484636;color:#fff4a0}
+  & dialog{background:var(--panel)}
+  & #content :is(.sub,.row small,p){color:var(--copy)}
+  & #content .row{border-color:var(--line)}
+}
+
+/* White uses the same league colours at higher contrast on paper. */
+:root[data-theme=light],:root:has(#readerTheme input[value=light]:checked){
+  color-scheme:light;
+  --tint-contrast:#0e1622;--tint-weight:50%;
+  --bg:#f3f6fb;--panel:#fff;--line:#dfe4ed;--section-line:#9ca9bf;--yellow:#ffe238;--mute:#59677f;
+  --ink:#14213b;--copy:#3c4b64;--link:#243349;--soft:#f1f4f9;--panel-edge:#d2dae7;
+  --gold:#d19c00;--gold-wash:#fff6cb;--red:#b32440;
+  --lift:0 4px 16px #24395f08,0 1px 3px #24395f05;
+
+  & body{color:var(--ink)}
+  & :is(button,a,input):focus-visible{outline-color:var(--link)}
+  & :is(button,a):hover{color:var(--ink);filter:none}
+  & header{background:var(--panel);border-color:var(--panel-edge);box-shadow:0 2px 12px #213a6208}
+  & :is(.identity img,.footBrand img,.overline img,#phoneCopy>img){
+    filter:brightness(0)
+  }
+  & .themeSwitch{background:var(--soft);border-color:var(--panel-edge);color:var(--ink)}
+  & .themeSwitch:hover{border-color:var(--link)}
+  & nav button{color:var(--mute)}
+  & nav button:is([aria-current],:hover){color:var(--ink)}
+  & :is(nav,.games)>.moveMark{background:#efbc08}
+  & .guideIndex{border-top-color:var(--line);background:#f8faff}
+  & .guideIndex :is(button,a){color:var(--mute)}
+  & .guideIndex :is(button,a):is([aria-current],:hover,:focus-visible){color:var(--ink)}
+  & .guideIndex .moveMark{background:var(--gold-wash);border-color:#eccc59}
+
+  & .entryButtons .joinDiscord:hover{color:#fff;background:#3742a4}
+  & .primary{background:var(--yellow);color:#171c2c;box-shadow:inset 0 0 0 1px #e9bd144a}
+  & .primary:hover{background:#ffd525}
+  & .secondary{background:var(--panel);border-color:var(--panel-edge);color:var(--ink)}
+  & .secondary:hover{background:var(--soft);border-color:#a8b5cd}
+  & .entryButtons .btn.entryClosed{color:var(--copy);background:#ebeff6;border-color:var(--panel-edge)}
+  & .entryClosed span{color:var(--mute)}
+  & :is(#entryDock,#phoneCopy #copy-forms){
+    background:#fffffff7;box-shadow:0 4px 28px #11264926,0 0 0 1px var(--panel-edge)
+  }
+  & #backTop{background:#fffffffa;color:var(--ink);border-color:var(--panel-edge);box-shadow:0 3px 14px #172f5424}
+  & .foot,.footBrand .plazaLogo{color:var(--ink)}
+  & :is(.footBrand,.footSocial,.footMeta :is(button,a))::before{background:var(--panel-edge)}
+  & .footMeta{color:var(--mute)}
+  & .foot :is(.icon,button:hover,a:hover,button:focus-visible,a:focus-visible){color:var(--link)}
+
+  & .poster{--paper:var(--panel)}
+  & .windowLabel,& h1,& .overline,& #entryPeriod,& #entryDeadline{color:var(--ink);text-shadow:none}
+  & #period,& .windowDate{color:var(--copy);text-shadow:none}
+  & :is(#period .icon,.windowNote,#entryDeadline em){color:var(--mute)}
+  & #state,& .entryCountdown{background:#fff2a8;color:#493609;border-color:#e4bd29}
+
+  /* League identity in text and seat diagrams. */
+  & .ch{--tone:#b82e45;--seat:#ec6574}
+  & :is(.md,.ma){--tone:#7339b2;--seat:#a573dd}
+  & .di{--tone:#125caa;--seat:#5296df}
+  & :is(.pg,.pl){--tone:#007361;--seat:#29ae96}
+  & .go{--tone:#885e00;--seat:#e7b316}
+  & .wait{--tone:var(--mute)}
+  & .slotStrip i:not(.openSlot){background:var(--seat,var(--tone))}
+  & .slotKey span:before{background:var(--copy)}
+  & :is(.slotStrip i.openSlot,.slotKey span+span:before){background:var(--panel);border-color:#647187}
+  & .slotKey{color:var(--copy)}
+  & #pageContent{background:none}
+  & #info :is(p,dd){color:var(--copy)}
+  & #info :is(strong,h2,h3,.venueNotes dt,.facts dt){color:var(--ink)}
+  & #info[data-view] :is(h3,.venueNotes dt,.facts dt)>.icon{color:var(--copy)}
+  & :is(.guideTitle,.guidePhase h2) .icon{color:var(--ink)}
+  & .guideTitle{--yellow:#e0ac09}
+  & .guideTitle.destinationCue{--cue-color:#614900;--cue-glow:#ffda3138}
+  & :is(.guidePhase>span,.phasePeriod>span:first-child,.dates small){color:var(--link)}
+  & :is(.phasePeriod,.phaseHead small){color:var(--mute)}
+  & .phasePeriod span::after{background:var(--panel-edge)}
+  & #info[data-view=support] article>section:has(>.guidePhase):not(:first-child){
+    background-image:linear-gradient(115deg,var(--yellow) 0 46px,var(--panel-edge) 46px)
+  }
+  & :is(.guidePhase,.venueNotes>div+div,.facts,.roundRow,.phaseSchedule,.courseLinks :is(button,a)){border-color:var(--line)}
+  & :is(.scheduleBody,.venueLadder,.phaseSchedule,.dates>div,.songCriteria>div,.roundCard,
+        .feeBill,.feeMatrix,.coursePanel,.roster,#board){
+    border-color:var(--panel-edge);box-shadow:var(--lift)
+  }
+
+  /* Phase paths and entry windows. */
+  & .phaseTrack{background:linear-gradient(110deg,#fff9d9,#f6f8fd 40%);border-color:var(--panel-edge)}
+  & .phaseTrack li+li:before{background:var(--panel-edge)}
+  & .phaseTrack li+li:after{background:var(--gold)}
+  & .phaseJump b{color:var(--ink)}
+  & .phaseJump small,& .routeTimeline .pathHead,& .pathHead{color:var(--mute)}
+  & :is(.phaseJump em,.phaseJump:hover,.phaseJump:focus-visible,.toTab,.calendarLinks :is(button,a)){color:var(--link)}
+  & #info :is(.toTab,.calendarLinks button,.calendarLinks a,.feeScheduleLink strong){
+    text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aab2bf
+  }
+  & .routeTimeline>li{border-color:var(--panel-edge)}
+  &.mobilePreview .routeTimeline>li{box-shadow:var(--lift)}
+  @media(max-width:700px){&.mobilePreview .scheduleBody{box-shadow:none}}
+  & .routeTimeline>li:not(:last-child)::before{background:linear-gradient(#bcc6d7,#cc9e04)}
+  & .routeTimeline>li:not(:last-child)::after{border-color:var(--gold)}
+  & .routeTimeline :is(.phaseJump,.slotKey){border-color:var(--line)}
+  & :is(.seedRank,.seedStep,.destinations>div){background:var(--soft);border-color:var(--line)}
+  & :is(.seedStep>div+div,.qualStep>div:last-child){border-color:var(--line)}
+  & :is(.seedStep small,.pathRow small,.destinations span,.qualStep small,.qualStep>div){color:var(--copy)}
+  & .routePayDate{color:var(--ink);background:var(--panel)}
+  & .routePayDate span,& .routeDeadline{color:var(--copy)}
+  & .routePayDate:is(:hover,:focus-visible){color:var(--ink);background:var(--gold-wash)}
+  & .routeDeadline strong{color:var(--ink)}
+  & .routePaths .routeDeadline{background:var(--soft)}
+  & .routeTimeline .routeFees:before{background:var(--gold)}
+
+  /* Fees, benefits and the shared payment calendar. */
+  & :is(.feeHeading small,.feeParts,.feeParts b,.feeGroup small,.feeGroup em,.feePoint small,.feeSummary .feeHowLink span){color:var(--mute)}
+  & #info :is(.feeNotes dt,.feePerks li,.feeMatrix .feeGroup,.feeSummary .feeTotal strong){color:var(--ink)}
+  & #info :is(.feeScheduleLink strong,.feeScheduleLink .icon,.feeScheduleLink:hover,.feePerks li .icon){color:var(--link)}
+  & :is(.feePerks li+li,.feeParts,.feeSummary .feePerks,.feeSummary .feeCollection,.feeSummary .feeStart,
+        .feeMatrix .feeFlow,.feeSummary .feeTransfer){border-color:var(--line)}
+  & .feeHowLink{background:#fffae2;color:#674500;border-color:#e8cf70}
+  & .feeHowLink:is(:hover,:focus-visible){background:var(--gold-wash);color:var(--ink)}
+  & .feeDelivery{--wire:#9fabc1}
+  & .feeDelivery>div{color:var(--copy)}
+  & #info .feeDelivery strong{color:var(--tint-ink)}
+  & #info .feeTransfer strong{color:var(--ink)}
+  & .feeMatrix .feeColumns{background:var(--soft);border-color:var(--line);color:var(--copy)}
+  @container (max-width:585px){& .feeMatrix .feePoint{background:var(--soft)}}
+  & .feeMatrix .feeFlow:is(:hover,:focus-visible){background:#f7faff}
+  & .feeMatrix .icon{color:var(--link)}
+
+  & :is(.weekGrid,.lineHeader,.dayLine){background:#f8faff}
+  & .weekGrid>div+div{border-color:var(--panel-edge)}
+  & :is(.dayGap,.milestoneDate){color:var(--mute)}
+  & .weekGrid .outside:not([aria-current=date]){color:#627189}
+  & .weekGrid .calendarPeriod:is(:hover,:focus-visible){color:var(--tint-ink)}
+  & .closingTime{background:#e9eef7;color:var(--copy)}
+  & #applicationShortcuts{color:var(--copy)}
+  & .courseLinks>div{background:var(--soft);border-color:var(--line)}
+  & .courseLinks :is(button,a):is(:hover,:focus-visible){color:var(--ink)}
+
+  /* Review, finals, and sponsorship. */
+  & :is(.venueLadder>div,.roundLabels){background:var(--soft);color:var(--copy)}
+  & :is(.venueLadder li>span,.qualifiers,.roundRow small,.roundRow .advanceRule){color:var(--copy)}
+  & .qualifiers span:first-of-type{color:var(--mute)}
+  & .roundTitle span{color:var(--ink)}
+  @media(max-width:800px){& .roundRow .advanceRule{background:var(--soft)}}
+  & #notice{color:#674900;background:#fff9df;border-color:#eed888}
+
+  /* Public rankings, course labels and final rosters. */
+  & .sports{border-color:var(--panel-edge)}
+  & :is(.games button[aria-pressed=false],#refresh,.empty,.fine,#summary,#summary button){color:var(--mute)}
+  & :is(.games button:hover,#refresh:hover,#summary strong,#summary .rightInfo b){color:var(--ink)}
+  & #summary b{color:var(--link)}
+  & :is(.choices button,.readJumps a,#searchBox){
+    color:var(--copy);background:var(--panel);border-color:var(--panel-edge)
+  }
+  & :is(.choices button:hover,#searchBox:focus-within){border-color:#8094b6}
+  & .choices button[aria-pressed=true]{
+    background:#fff6c7;color:var(--ink);border-color:#dab124
+  }
+  & .choices>.moveMark{background:#ffd70d12;border-color:#d4a611}
+  & :is(#search,.choices[data-tab=rating] b,.readJumps b){color:var(--ink)}
+  & #search::placeholder,& .choices[data-tab=rating] small,& .readJumps small{color:var(--mute)}
+  & :is(.qualCuts>span+span,.courseHeading,.courseTrack+.courseTrack){border-color:var(--line)}
+  & :is(.courseHeading span,.courseHeading>strong,.courseRule,.trackInfo>span){color:var(--copy)}
+  & .courseRule strong{color:var(--ink)}
+  & .trackTags span{color:var(--copy);background:#eaf0f8}
+  & .trackJacket>b{color:white}
+  & thead{background:#eaf0f8;color:var(--copy)}
+  & #board thead{box-shadow:0 1px var(--panel-edge)}
+  & tr:hover td{background:#304c9708}
+  & :is(tbody .num,#board .subValue,#board th .subValue,#board tbody .callName,.secondName){color:var(--mute)}
+  & #board tbody .rank{color:var(--tone,var(--copy))}
+  & .member small{color:var(--copy);background:var(--soft)}
+  & tr.cut td{color:var(--ink);background:#fffae1;border-color:#eed676}
+  & :is(#board .unassigned td,.reserveList){background:var(--soft);color:var(--mute)}
+  & .reserveList{border-color:#aab8ce}
+  & .rosterHeading small{background:var(--soft)}
+  & :is(.rosterHeading span,.finalTable .noScore,.reserveList small,#board .unassigned .rank){color:var(--mute)}
+  & .rosterTime b{color:var(--ink)}
+  & #board .reserved td{background:#fffbec;border-color:#eadfb8}
+  & #board .reserved .rank,& #board .promotionSeat{color:#785508}
+  & #board .promotionSeat{background:#fffdf5;border-color:#b99338}
+  & .reserveList>div{color:var(--copy)}
+  & .reserveList b{color:var(--ink)}
+  & .scoreLink:is(:hover,:focus-visible){color:var(--link)}
+
+  /* Dialogs and validation messages use the same surface and text tones. */
+  & dialog{color:var(--ink);background:var(--panel);border-color:var(--panel-edge);box-shadow:0 25px 80px #16274438}
+  & dialog::backdrop{background:#0d1b3566}
+  & .dialogTop{background:var(--panel);border-color:var(--line)}
+  & :is(#close,#content p,#content .sub,#content .row span){color:var(--copy)}
+  & #content strong{color:var(--link)}
+  & #content .row{border-color:var(--line);color:var(--ink)}
+  & #content .error{color:var(--red)}
+  & #toast{color:#fff;background:var(--ink);box-shadow:0 6px 24px #172b4c40}
+
+  /* Standalone reader, including viewers without JavaScript. */
+  & #phoneCopy>p,& #phoneCopy .readScores td{color:var(--copy)}
+  & #phoneCopy :is(.return,.readHeading a,.readCourse>b){color:var(--link)}
+  & #phoneCopy .links a{color:var(--link);background:var(--panel)}
+  & .readGroup{border-color:var(--panel-edge)}
+  & #phoneCopy .readJumps a:first-child{color:var(--ink)}
+  & .readScores td>div{background:var(--soft)}
+  & :is(.readScores b,.readCuts b){color:var(--ink)}
+}
